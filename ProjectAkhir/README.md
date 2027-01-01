@@ -2,7 +2,7 @@
 
 Kalkulator matriks yang jalan langsung di browser, lengkap dengan langkah pengerjaannya.
 
-**Link situs:** https://alinkei.vercel.app/
+**Link situs:** https://alin-nu.vercel.app/
 
 ## Isi program
 - **SPL**: solusi tunggal, tak hingga banyak solusi, atau tidak ada solusi
