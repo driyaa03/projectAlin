@@ -25,13 +25,13 @@ node --test
 ```
 
 ## Deploy ke Vercel
-1. Unggah isi folder ini ke repositori GitHub. `index.html` harus ada di folder paling luar.
-2. Di Vercel, pilih **Add New**, lalu **Project**, lalu impor repositorinya.
-3. Biarkan semua pengaturannya. `vercel.json` sudah mengatur situs ini supaya disajikan tanpa build dan tanpa install.
-4. Tekan **Deploy**.
-5. Salin alamat situsnya ke baris **Link situs** di atas.
+1. Hubungkan repository GitHub `driyaa03/projectAlin` ke Vercel.
+2. Atur Root Directory menjadi `ProjectAkhir`.
+3. Pilih Framework Preset `Other`.
+4. Biarkan Build Command dan Install Command kosong.
+5. Klik Deploy.
 
-Setelah itu, setiap push ke branch utama otomatis memperbarui situsnya.
+Setiap push ke branch `main` akan memicu deployment otomatis jika integrasi Git Vercel aktif.
 
 ## Susunan file
 - `index.html`: kerangka halaman
