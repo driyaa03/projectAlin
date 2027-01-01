@@ -1,0 +1,80 @@
+/* Warna, font, dan bahan akrilik. */
+
+@font-face {
+  font-family: Archivo;
+  src: url(../assets/fonts/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Archivo;
+  src: url(../assets/fonts/archivo-italic.woff2) format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --hijau: #3f593e; /* warna utama */
+  --hijau-tua: #24361f;
+  --aksen: #c9e4c1; /* tombol utama, tab aktif, pivot, penunjuk penggaris */
+  --teks: #f4f8f1;
+  --teks-redup: #dbe8d5;
+  --tinta: #1c2b18; /* teks di atas akrilik susu */
+  --tinta-redup: #3b5136;
+}
+
+/* Akrilik bening: bilah baris, kartu kecil, penggaris */
+.akrilik {
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(6px) brightness(.92) saturate(120%);
+  backdrop-filter: blur(6px) brightness(.92) saturate(120%);
+  background: linear-gradient(
+    118deg,
+    rgba(244, 248, 241, .2),
+    rgba(244, 248, 241, .08) 34%,
+    rgba(244, 248, 241, .15) 34.2%,
+    rgba(244, 248, 241, .06) 70%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 248, 241, .38),
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 3px 0 rgba(176, 208, 167, .5),
+    0 4px 0 rgba(20, 32, 16, .5),
+    0 20px 26px -8px rgba(10, 20, 8, .6);
+}
+
+/* Akrilik gelap: menu, kontrol, panel langkah */
+.akrilik.gelap {
+  background: linear-gradient(
+    118deg,
+    rgba(24, 38, 20, .62),
+    rgba(24, 38, 20, .74) 34%,
+    rgba(24, 38, 20, .64) 34.2%,
+    rgba(24, 38, 20, .76)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 248, 241, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    0 3px 0 rgba(95, 127, 89, .6),
+    0 4px 0 rgba(14, 22, 11, .6),
+    0 20px 26px -8px rgba(10, 20, 8, .6);
+}
+
+/* Akrilik susu: hasil utama dan bilah yang sedang diangkat */
+.akrilik.susu {
+  color: var(--tinta);
+  background: linear-gradient(
+    118deg,
+    rgba(232, 243, 226, .94),
+    rgba(207, 231, 199, .88) 34%,
+    rgba(222, 238, 215, .92) 34.2%,
+    rgba(196, 224, 187, .88)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .65),
+    0 3px 0 #a9caa0,
+    0 4px 0 rgba(20, 32, 16, .5),
+    0 24px 30px -8px rgba(10, 20, 8, .62);
+}

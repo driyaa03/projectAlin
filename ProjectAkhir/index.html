@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3f593e">
+  <meta
+    name="description"
+    content="Kalkulator matriks: SPL, eselon baris tereduksi, determinan, dan invers, lengkap dengan langkahnya."
+  >
+  <title>MatriksLab</title>
+  <meta property="og:title" content="MatriksLab">
+  <meta
+    property="og:description"
+    content="Kalkulator matriks: SPL, eselon baris tereduksi, determinan, dan invers, lengkap dengan langkahnya."
+  >
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/token.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="matras" aria-hidden="true"></div>
+
+  <!-- Elemen .alas hanya bahan akriliknya. Isinya diletakkan sebagai saudara, bukan anak,
+       karena backdrop-filter tidak bisa bertumpuk di dalam backdrop-filter. -->
+  <header class="kepala">
+    <div class="alas akrilik gelap"></div>
+    <h1 class="merek">MatriksLab</h1>
+    <nav class="tab" aria-label="Fitur">
+      <div class="alas akrilik gelap"></div>
+      <button type="button" data-tab="semua" aria-current="page">Semua</button>
+      <button type="button" data-tab="spl">SPL</button>
+      <button type="button" data-tab="rref">RREF</button>
+      <button type="button" data-tab="determinan">Determinan</button>
+      <button type="button" data-tab="invers">Invers</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="utama" id="utama">
+      <section class="kiri" aria-label="Matriks">
+        <div class="bilah-area" id="bilahArea"></div>
+
+        <div class="kontrol">
+          <div class="alas akrilik gelap"></div>
+          <div class="kontrol-atas">
+            <button type="button" class="tombol-utama" id="hitung">Hitung</button>
+            <div class="ukuran" role="group" aria-label="Jumlah baris">
+              <span>Baris</span>
+              <button type="button" id="barisKurang" aria-label="Kurangi baris">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+              </button>
+              <output id="barisAngka">3</output>
+              <button type="button" id="barisTambah" aria-label="Tambah baris">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+              </button>
+            </div>
+            <div class="ukuran" role="group" aria-label="Jumlah kolom">
+              <span>Kolom</span>
+              <button type="button" id="kolomKurang" aria-label="Kurangi kolom">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+              </button>
+              <output id="kolomAngka">3</output>
+              <button type="button" id="kolomTambah" aria-label="Tambah kolom">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="kontrol-bawah">
+            <div class="contoh">
+              <button
+                type="button"
+                class="tombol-teks"
+                id="contohTombol"
+                aria-expanded="false"
+                aria-controls="contohDaftar"
+              >Contoh soal</button>
+              <div class="contoh-daftar" id="contohDaftar" hidden></div>
+            </div>
+            <button type="button" class="tombol-teks" id="kosongkan">Kosongkan</button>
+            <div class="format" role="group" aria-label="Bentuk angka hasil">
+              <button
+                type="button"
+                class="tombol-teks"
+                id="formatPecahan"
+                aria-pressed="true"
+              >Pecahan</button>
+              <button
+                type="button"
+                class="tombol-teks"
+                id="formatDesimal"
+                aria-pressed="false"
+              >Desimal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kanan" id="hasil" aria-label="Hasil"></section>
+    </div>
+
+    <section class="pemutar" id="pemutar" aria-label="Langkah reduksi" hidden>
+      <div class="alas akrilik gelap"></div>
+      <div class="pemutar-judul">
+        <h2 id="langkahOp"></h2>
+        <p id="langkahKet"></p>
+      </div>
+      <div class="pemutar-tombol" id="pemutarTombol">
+        <button type="button" id="mundur" aria-label="Mundur">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" id="putar" class="putar" aria-label="Putar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>
+          </svg>
+          <span>Putar</span>
+        </button>
+        <button type="button" id="maju" aria-label="Maju">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="penggaris" id="penggaris">
+        <div class="alas akrilik"></div>
+        <svg aria-hidden="true"></svg>
+        <div class="terisi"></div>
+        <div
+          class="penunjuk"
+          id="penunjuk"
+          role="slider"
+          tabindex="0"
+          aria-label="Langkah"
+          aria-valuemin="0"
+        ></div>
+      </div>
+      <div class="pemutar-matriks" id="langkahMatriks"></div>
+    </section>
+
+    <!-- Hanya tampil di mode langkah (tab SPL, RREF, Determinan, dan Invers). -->
+    <section class="bilah-langkah" id="bilahLangkah" aria-label="Matriks di langkah ini"></section>
+    <nav class="daftar" aria-label="Daftar langkah">
+      <div class="alas akrilik gelap"></div>
+      <ol id="daftarIsi"></ol>
+    </nav>
+  </main>
+
+  <p class="hanya-suara" id="kabar" role="status"></p>
+
+  <script src="js/mesin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
